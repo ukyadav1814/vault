@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Luck Vault — Admin Panel</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css?v=2.3" />
+</head>
+<body>
+  <!-- Auth Gate -->
+  <div class="auth-wrap" id="authGate">
+    <div class="auth-card">
+      <div class="logo-mark">V</div>
+      <h1>Admin Control Center</h1>
+      <p class="sub">Enter your private Admin Secret (or open the link from <code>/admin</code> in your Telegram bot).</p>
+      <input type="password" id="secretInput" placeholder="Admin Panel Secret" autocomplete="off" />
+      <button class="btn btn-gold w-full" id="loginBtn">Unlock Dashboard</button>
+      <p class="err hidden" id="loginErr"></p>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div class="dash hidden" id="dashboard">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mark sm">V</div>
+        <div>
+          <div class="brand-title">Daily Luck Vault · Admin</div>
+          <div class="brand-sub">Payments, Users &amp; Ad Revenue Control</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost sm" id="refreshBtn">↻ Refresh</button>
+        <button class="btn btn-ghost sm" id="logoutBtn">Lock</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPI Grid -->
+      <section class="kpi-grid">
+        <div class="kpi"><small>TOTAL USERS</small><strong class="mono" id="kUsers">0</strong><span id="kVerified">0 verified</span></div>
+        <div class="kpi"><small>PENDING PAYOUTS</small><strong class="mono gold" id="kPending">0</strong><span id="kPendingUsd">$0.0000 queued</span></div>
+        <div class="kpi"><small>REWARD POOL</small><strong class="mono emerald" id="kPool">$0.0000</strong><span id="kPaidOut">$0.0000 paid</span></div>
+        <div class="kpi"><small>AD IMPRESSIONS</small><strong class="mono cyan" id="kAds">0</strong><span id="kGross">$0.0000 gross rev</span></div>
+      </section>
+
+      <!-- Section Tabs -->
+      <div class="nav-tabs">
+        <button class="ntab active" data-section="withdrawals">💸 Withdrawals</button>
+        <button class="ntab" data-section="users">👥 Players</button>
+      </div>
+
+      <!-- WITHDRAWALS SECTION -->
+      <section class="panel active" id="sec-withdrawals">
+        <div class="filter-bar">
+          <div class="status-pills">
+            <button class="fpill active" data-wd-status="pending_payout">Pending</button>
+            <button class="fpill" data-wd-status="paid">Paid</button>
+            <button class="fpill" data-wd-status="rejected">Rejected</button>
+            <button class="fpill" data-wd-status="all">All</button>
+          </div>
+          <span class="sub" id="wdCountLabel">0 records</span>
+        </div>
+
+        <div class="wd-list" id="wdList">
+          <div class="empty">Loading withdrawals…</div>
+        </div>
+      </section>
+
+      <!-- USERS SECTION -->
+      <section class="panel" id="sec-users">
+        <div class="filter-bar">
+          <div class="search-row">
+            <input type="text" id="userSearchInput" placeholder="Search by Telegram ID or @username…" />
+            <button class="btn btn-gold sm" id="userSearchBtn">Search</button>
+          </div>
+          <span class="sub" id="userCountLabel">0 players</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>Balance</th>
+                <th>Streak</th>
+                <th>Ads</th>
+                <th>Refs</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Resolve Withdrawal Modal -->
+  <div class="modal-bg hidden" id="resolveModal">
+    <div class="modal-card">
+      <h2 id="resTitle">Mark Withdrawal Paid</h2>
+      <p class="sub" id="resSummary"></p>
+      <div class="field" id="txField">
+        <label for="resTxInput">TON Transaction Hash / Proof (Optional)</label>
+        <input type="text" id="resTxInput" placeholder="e.g. tx hash or 'Sent via Tonkeeper'" />
+      </div>
+      <div class="field">
+        <label for="resNoteInput">Message / Reason for Player (Optional)</label>
+        <input type="text" id="resNoteInput" placeholder="Shown in Telegram notification & app" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost sm" id="resCancelBtn">Cancel</button>
+        <button class="btn btn-gold sm" id="resConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="adminToasts"></div>
+  <script src="js/admin.js?v=2.3"></script>
+</body>
+</html>
