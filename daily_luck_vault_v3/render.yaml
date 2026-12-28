@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: daily-luck-vault
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DEV_MODE
+        value: "false"
+      - key: ALLOW_MOCK_AUTH
+        value: "false"
+      - key: VERIFY_TELEGRAM_INIT_DATA
+        value: "true"
+      - key: BOT_MODE
+        value: auto
+      - key: KEEPALIVE_ENABLED
+        value: "true"
+      - key: KEEPALIVE_INTERVAL_SECONDS
+        value: "540"
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: MONGODB_URI
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: BOT_USERNAME
+        sync: false
+      - key: ADMIN_TELEGRAM_ID
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: ADSGRAM_BLOCK_ID
+        sync: false
+      - key: ADSGRAM_S2S_SECRET
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        generateValue: true
